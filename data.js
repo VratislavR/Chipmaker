@@ -1,3 +1,4 @@
+// © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené. CHIPMAKER – From Wafer to Chip.
 // CHIPMAKER – herné dáta: haly, zariadenia a technologická trasa (traveler) planárneho NMOS tranzistora.
 // Zjednodušený vzdelávací model (5 masiek, Al metalizácia), nie výrobný recept.
 const CHIP = {

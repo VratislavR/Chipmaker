@@ -1,3 +1,4 @@
+// © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené. CHIPMAKER – From Wafer to Chip.
 // Kontrola konzistencie herných dát: node tests/check-data.js
 const assert = require('assert');
 const {rooms, machines, steps} = require('../data.js');

@@ -1,3 +1,4 @@
+// © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené. CHIPMAKER – From Wafer to Chip.
 // Simulácia riešenia každej praktickej úlohy bez prehliadača: node tests/check-labs.js
 const assert = require('assert');
 const LABS = require('../labs.js');

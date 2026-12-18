@@ -1,4 +1,7 @@
-# CHIPMAKER – From Wafer to Chip (prototyp 0.3)
+# CHIPMAKER – From Wafer to Chip (prototyp 0.4)
+
+**Autor:** Ing. Vratislav Režo, PhD.  
+© 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené – pozri [LICENSE](LICENSE).
 
 Vzdelávacia 2D hra v prehliadači (po slovensky). Hráč sa ako technik pohybuje po šiestich halách polovodičovej fabriky a v správnom poradí vykoná **36 výrobných a inšpekčných krokov**: od kremenného piesku až po zapuzdrený a otestovaný **planárny NMOS tranzistor**. Po každom kroku sa vpravo prekreslí rez waferom.
 
@@ -115,3 +118,8 @@ Nejde o výrobný recept ani náhradu priemyselnej procesnej dokumentácie.
 - `labs.js` – praktické úlohy a ich engine
 - `tests/check-data.js` – kontrola konzistencie dát (`node tests/check-data.js`)
 - `tests/check-labs.js` – simulácia riešenia každej úlohy a typických chýb (`node tests/check-labs.js`)
+
+## Autorské práva
+© 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené.
+
+Autorom aplikácie vrátane kódu, textov, otázok, grafiky a interaktívnych úloh je Ing. Vratislav Režo, PhD. Bez jeho písomného súhlasu je zakázané dielo kopírovať, upravovať alebo šíriť. Spustenie hry na zverejnenej adrese na osobné štúdium je dovolené. Verejný repozitár neznamená udelenie licencie. Podrobnosti sú v súbore [LICENSE](LICENSE).

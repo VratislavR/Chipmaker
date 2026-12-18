@@ -1,3 +1,4 @@
+// © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené. CHIPMAKER – From Wafer to Chip.
 // CHIPMAKER – interaktívne praktické úlohy ku každému technologickému kroku.
 // Každá úloha: hint, voliteľne slider / hold / buttons, init, tick (60 Hz), draw, down/move/up (myš, dotyk), key (šípky).
 // Zjednodušené vzdelávacie modely – čísla sú orientačné, nie výrobný recept.

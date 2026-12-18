@@ -1,21 +1,26 @@
-MIT License
+Copyright © 2026 Ing. Vratislav Režo, PhD.
+Všetky práva vyhradené. / All rights reserved.
 
-Copyright (c) 2026 Vratislav Režo
+Autorom aplikácie CHIPMAKER – From Wafer to Chip vrátane zdrojového kódu,
+textov, otázok, grafiky a interaktívnych úloh je Ing. Vratislav Režo, PhD.,
+ktorý je vykonávateľom všetkých majetkových autorských práv k dielu.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Bez predchádzajúceho písomného súhlasu autora je zakázané dielo alebo jeho
+časti rozmnožovať, upravovať, spracúvať, rozširovať, verejne prenášať
+alebo inak používať, s výnimkou spustenia aplikácie na zverejnenej webovej
+adrese na osobné štúdium a použitia, ktoré výslovne povoľuje zákon
+(zákon č. 185/2015 Z. z., Autorský zákon).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Verejná dostupnosť zdrojového kódu na GitHube neznamená udelenie licencie.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Žiadosti o súhlas a licenciu adresujte autorovi.
+
+---
+
+The author of CHIPMAKER – From Wafer to Chip, including its source code,
+texts, questions, graphics and interactive tasks, is Ing. Vratislav Režo, PhD.,
+who holds all economic copyrights in the work. No part of the work may be
+copied, modified, distributed or otherwise used without the author's prior
+written permission, except for running the application at its published web
+address for personal study and uses expressly permitted by law. Public
+availability of the source code on GitHub does not grant any licence.

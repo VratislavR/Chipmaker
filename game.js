@@ -1,3 +1,4 @@
+// © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené. CHIPMAKER – From Wafer to Chip.
 (() => {
   const {rooms, machines, steps} = window.CHIP;
   const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');

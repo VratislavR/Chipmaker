@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>CHIPMAKER — Cleanroom training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CHIPMAKER home">
+        <span class="brand-mark">C</span>
+        <span>CHIPMAKER <small>SEMICONDUCTOR LAB</small></span>
+      </a>
+      <div class="mission-title"><span class="live-dot"></span><span>MISSION 01</span><strong>Build your first chip</strong></div>
+      <div class="top-stats"><span>XP <b id="xp">000</b></span><span>LEVEL <b>01</b></span><button id="helpBtn" class="icon-btn" title="Ovládanie">?</button></div>
+    </header>
+
+    <main class="layout">
+      <aside class="left-panel panel">
+        <div class="panel-heading"><span>MISSION CONTROL</span><span class="tiny-tag">ACTIVE</span></div>
+        <div class="mission-card">
+          <div class="eyebrow">YOUR OBJECTIVE</div>
+          <h1>Vyrob svoj<br><em>prvý čip.</em></h1>
+          <p>Prejdi čistou miestnosťou a dokonči tri základné technologické kroky.</p>
+          <div class="progress-row"><span>MISSION PROGRESS</span><b id="progressText">0 / 3</b></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+        </div>
+        <div class="section-label">PRODUCTION WORKFLOW</div>
+        <ol class="workflow" id="workflow">
+          <li class="workflow-step current" data-step="0"><span class="step-number">01</span><span><b>Wafer cleaning</b><small>Čistenie substrátu</small></span><i>●</i></li>
+          <li class="workflow-step" data-step="1"><span class="step-number">02</span><span><b>Photoresist coating</b><small>Nanesenie fotorezistu</small></span><i>○</i></li>
+          <li class="workflow-step" data-step="2"><span class="step-number">03</span><span><b>Photolithography</b><small>Expozícia vzoru</small></span><i>○</i></li>
+        </ol>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><b>LAB TIP</b><p>V čistých priestoroch je kontrola kontaminácie rovnako dôležitá ako samotný technologický proces.</p></div></div>
+      </aside>
+
+      <section class="game-column">
+        <div class="game-toolbar"><div><span class="status-dot"></span> CLEANROOM A-01 <span class="muted">/ CLASS 100</span></div><div class="toolbar-right"><span id="roomStatus">EXPLORATION MODE</span><button id="resetBtn" class="text-btn">RESTART ↺</button></div></div>
+        <div class="game-frame">
+          <canvas id="game" aria-label="Herné prostredie cleanroom"></canvas>
+          <div class="canvas-hud"><span class="hud-chip"><i></i> CLEANROOM ZONE</span><span class="hud-chip" id="nearby">EXPLORE THE LAB</span></div>
+          <div class="interaction-prompt" id="prompt"><kbd>E</kbd><span>Interact</span></div>
+          <div class="mobile-controls" aria-label="Mobilné ovládanie">
+            <div class="dpad">
+              <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+            </div>
+            <button id="mobileInteract" class="mobile-action">INTERACT</button>
+          </div>
+        </div>
+        <div class="game-footer"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span class="divider">·</span> <kbd>E</kbd> INTERACT</span><span>WALK TO A MACHINE TO BEGIN</span></div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="panel-heading"><span>TECHNOLOGY DATA</span><span class="info-symbol">i</span></div>
+        <div class="wafer-preview"><div class="wafer"><div class="wafer-grid"></div><span>Si</span></div><div><div class="eyebrow">CURRENT MATERIAL</div><b id="materialName">Silicon wafer</b><small id="materialDesc">Monokryštalický kremík</small></div></div>
+        <div class="section-label">PROCESS OVERVIEW</div>
+        <div class="process-data">
+          <div><span>SUBSTRATE</span><b>Si (100)</b></div>
+          <div><span>ENVIRONMENT</span><b>Cleanroom</b></div>
+          <div><span>PROCESS STATUS</span><b class="green" id="processStatus">Waiting</b></div>
+        </div>
+        <div class="right-note"><b>Did you know?</b><p>Výroba integrovaného obvodu zahŕňa stovky až tisíce procesných krokov. Tento tréning predstavuje ich zjednodušený model.</p></div>
+        <button id="encyclopediaBtn" class="outline-btn">OPEN TECHNOLOGY GUIDE <span>↗</span></button>
+      </aside>
+    </main>
+    <footer class="bottomline"><span>CHIPMAKER <b>EDUCATION PLATFORM</b></span><span>INTERACTIVE SEMICONDUCTOR LEARNING · PROTOTYPE 0.1</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Zavrieť">×</button>
+      <div class="modal-kicker" id="modalKicker">TECHNOLOGY MODULE 01</div>
+      <h2 id="modalTitle">Wafer cleaning</h2>
+      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>

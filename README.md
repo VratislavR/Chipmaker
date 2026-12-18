@@ -1,4 +1,4 @@
-# CHIPMAKER – From Wafer to Chip (prototyp 0.4)
+# CHIPMAKER – From Wafer to Chip (prototyp 0.5)
 
 **Autor:** Ing. Vratislav Režo, PhD.  
 © 2026 Ing. Vratislav Režo, PhD. Všetky práva vyhradené – pozri [LICENSE](LICENSE).
@@ -49,6 +49,10 @@ Každý z 36 krokov má praktickú úlohu medzi vysvetlením a kontrolnou otázk
 Ovládanie úloh: myš alebo dotyk, **medzerník** pre podržanie procesu, **šípky** pri zarovnávaní masky, sondy a kurzorov.
 
 ## Herný svet
+Zariadenia sú nakreslené v pohľade zhora podľa reálnych predlôh. Napríklad Siemensov reaktor má oceľový zvon, CZ puller ťahaciu komoru nad pecou, CMP dva leštiace taniere a RCA linka rad kúpeľov. Pece majú vodorovné kremenné trubice, stepper šošovkový stĺp a EFEM, RIE a PECVD sú klastrové nástroje s transferovou komorou a implantér má celú dráhu lúča so separačným magnetom. Wire bonder má zásobníky leadframov, lis stĺpy a RTG kabínu so značkou žiarenia. Signálny stĺpik zariadenia svieti oranžovo pri ďalšom kroku a zeleno, keď sú jeho kroky hotové.
+
+Technik v kombinéze má animáciu chôdze do 4 smerov a v rukách nesie materiál podľa fázy výroby: polykremíkové tyče, ingot, wafery v priehľadnom boxe s kazetou, wafer na dicing ráme, zásobník leadframov a zásobník hotových čipov.
+
 | Hala | Zariadenia |
 |---|---|
 | A – Wafer supply (upstream) | Siemensov reaktor, CZ puller, drôtová píla, lapovanie a CMP, vstupná kontrola |
@@ -117,6 +121,7 @@ Nejde o výrobný recept ani náhradu priemyselnej procesnej dokumentácie.
 - `game.js` – herná logika, kamera, kolízie, minimapa, rez waferom
 - `labs.js` – praktické úlohy a ich engine
 - `tests/check-data.js` – kontrola konzistencie dát (`node tests/check-data.js`)
+- `tests/check-layout.js` – kontrola rozmiestnenia zariadení: bez prekrytí, mimo dverí (`node tests/check-layout.js`)
 - `tests/check-labs.js` – simulácia riešenia každej úlohy a typických chýb (`node tests/check-labs.js`)
 
 ## Autorské práva

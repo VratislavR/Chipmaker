@@ -1,27 +1,90 @@
-# CHIPMAKER — prototype 0.1
+# CHIPMAKER – From Wafer to Chip (prototyp 0.2)
 
-A static browser-based 2D educational game prototype in Slovak. Built with vanilla HTML, CSS and JavaScript Canvas; no build step or backend required.
+Vzdelávacia 2D hra v prehliadači (po slovensky). Hráč sa ako technik pohybuje po šiestich halách polovodičovej fabriky a v správnom poradí vykoná **36 výrobných a inšpekčných krokov**: od kremenného piesku až po zapuzdrený a otestovaný **planárny NMOS tranzistor**. Po každom kroku sa vpravo prekreslí rez waferom.
 
-## Run locally
-Open `index.html` in a modern browser. For best results, serve the folder with a local static server.
+Hra je čisté HTML + CSS + JavaScript (Canvas 2D). Nepotrebuje build ani server.
 
-## Publish on GitHub Pages
-1. Create a repository, for example `chipmaker`.
-2. Upload `index.html`, `style.css` and `game.js` to the repository root.
-3. In **Settings → Pages**, select **Deploy from a branch**.
-4. Select `main` and `/ (root)`, then save.
-5. GitHub Pages will publish the game at `https://USERNAME.github.io/chipmaker/`.
+## Spustenie
+- **Lokálne:** otvor `index.html` v prehliadači.
+- **Online (GitHub Pages):** `https://vratislavr.github.io/Chipmaker/`, keď sú Pages zapnuté (pozri nižšie).
 
-## Controls
-- `W A S D` or arrow keys: move.
-- `E`: interact with a nearby machine.
-- Mobile: on-screen directional pad and INTERACT button.
+### Zapnutie GitHub Pages (jednorazovo)
+1. Pri bezplatnom účte musí byť repozitár **verejný**: *Settings → General → Danger Zone → Change visibility → Public*. Pages zo súkromného repozitára vyžadujú platený plán GitHub Pro.
+2. Otvor *Settings → Pages → Build and deployment → Source: Deploy from a branch*.
+3. Vyber branch `main` a priečinok `/ (root)` a klikni na *Save*.
+4. Po 1–2 minútach bude hra na `https://vratislavr.github.io/Chipmaker/`. V adrese záleží na veľkých a malých písmenách názvu repozitára.
 
-## Prototype scope
-- Top-down cleanroom environment with a player character and three interactive machines.
-- Three sequential learning modules: wafer cleaning, photoresist coating and photolithography.
-- Short explanations, knowledge checks, XP, workflow progress and restart.
-- Progress is kept in memory only and resets when the page is reloaded.
+## Ovládanie
+- `W A S D` alebo šípky: pohyb, `E`: interakcia, `ESC`: zavretie okna.
+- Na mobile: smerový ovládač a tlačidlo INTERACT.
+- Oranžová šípka a minimapa ukazujú zariadenie pre ďalší krok. Kliknutím na hotový krok v ľavom paneli si zopakuješ jeho vysvetlenie.
+- Progres a XP sa ukladajú v prehliadači (`localStorage`). Tlačidlo RESTART ich zmaže.
 
-## Notes
-This is a simplified educational model, not a process recipe or industrial process simulator. Real semiconductor manufacturing involves many additional steps, process controls and safety procedures.
+## Herný svet
+| Hala | Zariadenia |
+|---|---|
+| A – Wafer supply (upstream) | Siemensov reaktor, CZ puller, drôtová píla, lapovanie a CMP, vstupná kontrola |
+| B – Wet & thermal | RCA mokrá linka, oxidačná pec, LPCVD pec, RTP, legovacia pec |
+| C – Lithography (žlté svetlo) | coat/develop track, i-line stepper, optická inšpekcia (ADI) |
+| D – Etch · implant · depo | RIE, O₂ asher, iónový implantér, PECVD, magnetrónové naprašovanie |
+| E – Metrology & test | elipsometer, štvorbodová sonda, CD-SEM, wafer prober |
+| F – Assembly & test (back-end) | pílenie, die bonder, wire bonder, lis na zapuzdrenie, RTG/SAT, finálny test |
+
+## Technologická trasa (overená)
+Postup je klasický zjednodušený planárny NMOS proces s **5 maskami** a Al metalizáciou. Takto sa uvádza vo vysokoškolských učebniciach (Jaeger: *Introduction to Microelectronic Fabrication*; Plummer, Deal, Griffin: *Silicon VLSI Technology*; Sze: *Semiconductor Devices*). Parametre sú overené voči prednáškam B-TECH „Polovodičové technológie“: výroba waferov, depozičné procesy, tvarovanie tenkých vrstiev, kontrola kvality 1 a 2, osadzovanie čipu, púzdrenie a výrobné procesy.
+
+| # | Fáza | Krok | Zariadenie | Kľúčové parametre |
+|---:|---|---|---|---|
+| 1 | Upstream | Polykremík 9N (Siemens) | SIE-01 | SiHCl₃ + H₂ → Si + 3HCl, ~1 100 °C |
+| 2 | Upstream | Monokryštál Czochralski | CZ-02 | 5–150 mm/h, 10–100 ot/min, p-typ (B), (100) |
+| 3 | Upstream | Rezanie ingotu | SAW-03 | notch/ploška, strata až ~30 % |
+| 4 | Upstream | Lapovanie, leptanie, CMP | CMP-04 | 725/775 µm, zrkadlový povrch |
+| 5 | Upstream | **Vstupná kontrola** | QC-05 | častice, ρ štvorbodovou sondou, TTV |
+| 6 | FEOL | RCA čistenie | WET-11 | SC-1, HF dip, SC-2, 75–80 °C |
+| 7 | FEOL | Poľný oxid (vlhká oxidácia) | OX-12 | ~1 000 °C, 0,3–1 µm, Deal–Grove |
+| 8 | FEOL | **Elipsometria** | ELP-41 | hrúbka a index lomu |
+| 9 | FEOL | Litografia 1 – nanesenie rezistu | TRK-21 | HMDS, spin coating, soft bake |
+| 10 | FEOL | Litografia 1 – expozícia, vyvolanie (aktívna oblasť) | STP-22 | i-line 365 nm, R = k₁λ/NA |
+| 11 | FEOL | **Kontrola po vyvolaní (ADI)** | ADI-23 | optika ~200 nm, overlay, rework |
+| 12 | FEOL | Leptanie oxidu | WET-11 | BOE/HF, izotropné, selektívne |
+| 13 | FEOL | Odstránenie rezistu | ASH-32 | O₂ plazma |
+| 14 | FEOL | Hradlový oxid (suchá oxidácia) | OX-12 | 900–1 000 °C, 10–50 nm, HCl |
+| 15 | FEOL | Polykremík LPCVD | CVD-13 | SiH₄, ~620 °C, 0,1–1 Torr |
+| 16 | FEOL | Litografia 2 – hradlo | STP-22 | CD = dĺžka hradla |
+| 17 | FEOL | Leptanie poly (RIE) | RIE-31 | Cl₂/HBr, anizotropné, stop na oxide |
+| 18 | FEOL | **CD-SEM** | SEM-43 | meranie dĺžky hradla |
+| 19 | FEOL | Implantácia S/D n⁺ (samozarovnaná) | IMP-33 | As⁺ 30–80 keV, 10¹⁵–5·10¹⁵ cm⁻², náklon 7° |
+| 20 | FEOL | Aktivačné žíhanie RTA | RTP-14 | ~1 000 °C, sekundy |
+| 21 | FEOL | **Vrstvový odpor** | 4PP-42 | R□ = 4,53·U/I |
+| 22 | BEOL | Medzivrstvové dielektrikum | PECVD-34 | SiO₂, 300–400 °C |
+| 23 | BEOL | Litografia 3 – kontakty | STP-22 | |
+| 24 | BEOL | Leptanie kontaktov | RIE-31 | CF₄/CHF₃ |
+| 25 | BEOL | Naprašovanie Al-Si(-Cu) | PVD-35 | DC magnetrón, Ar⁺ |
+| 26 | BEOL | Litografia 4 – kov | STP-22 | |
+| 27 | BEOL | Leptanie kovu | RIE-31 | Cl₂/BCl₃ |
+| 28 | BEOL | Legovanie vo formovacom plyne | ALY-15 | 400–450 °C, N₂/H₂ |
+| 29 | BEOL | Pasivácia Si₃N₄ + otvorenie padov (maska 5) | PECVD-34 | bariéra proti vlhkosti a Na⁺ |
+| 30 | Test | **Wafer sort** | PRB-44 | U_th, I_D, zvody, mapa waferu |
+| 31 | Back-end | Stenčenie a pílenie | DCS-51 | diamantový kotúč, vodné chladenie |
+| 32 | Back-end | Die attach + AOI | DB-52 | Ag-epoxid / spájka / Ag spekanie |
+| 33 | Back-end | Wire bonding + pull/shear test | WB-53 | Au/Cu guľôčkový, Al klinový |
+| 34 | Back-end | Zapuzdrenie (transfer molding) | MLD-54 | EMC ~175 °C, post-mold cure |
+| 35 | Back-end | **RTG a SAT** | XR-55 | voidy < 5 %, delaminácia |
+| 36 | Back-end | **Finálny test** | FT-56 | parametrický test, burn-in, EMMI |
+
+Tučne sú inšpekčné a metrologické kroky.
+
+### Vedomé zjednodušenia
+- Izolácia hrubým poľným oxidom namiesto LOCOS/STI. Chýba implantácia na nastavenie prahového napätia, channel-stop, LDD a spacery.
+- Každý litografický cyklus po 1. maske je zlúčený do jedného kroku. Odstránenie rezistu po leptaní je pri krokoch 17, 24 a 27 uvedené iba v texte.
+- Upstream (hala A) a back-end (hala F) v skutočnosti prebiehajú u iných firiem: výrobca waferov a OSAT. Triedy ISO pri halách sú ilustračné.
+- Medzi podkladmi a učebnicami sa líšia dva údaje. Prídavok HCl pri oxidácii uvádzajú podklady B-TECH ako 3–8 %, bežná prax je ~1–3 %; hra uvádza „niekoľko %“ a oba údaje. Tlak CVD v podkladoch (1–700 Torr) platí pre APCVD; pri LPCVD je ~0,1–1 Torr.
+
+Nejde o výrobný recept ani náhradu priemyselnej procesnej dokumentácie.
+
+## Súbory
+- `index.html` – rozhranie
+- `style.css` – dizajn
+- `data.js` – haly, zariadenia a 36 krokov (texty, parametre, otázky)
+- `game.js` – herná logika, kamera, kolízie, minimapa, rez waferom
+- `tests/check-data.js` – kontrola konzistencie dát (`node tests/check-data.js`)

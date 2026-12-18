@@ -1,4 +1,4 @@
-# CHIPMAKER – From Wafer to Chip (prototyp 0.2)
+# CHIPMAKER – From Wafer to Chip (prototyp 0.3)
 
 Vzdelávacia 2D hra v prehliadači (po slovensky). Hráč sa ako technik pohybuje po šiestich halách polovodičovej fabriky a v správnom poradí vykoná **36 výrobných a inšpekčných krokov**: od kremenného piesku až po zapuzdrený a otestovaný **planárny NMOS tranzistor**. Po každom kroku sa vpravo prekreslí rez waferom.
 
@@ -19,6 +19,31 @@ Hra je čisté HTML + CSS + JavaScript (Canvas 2D). Nepotrebuje build ani server
 - Na mobile: smerový ovládač a tlačidlo INTERACT.
 - Oranžová šípka a minimapa ukazujú zariadenie pre ďalší krok. Kliknutím na hotový krok v ľavom paneli si zopakuješ jeho vysvetlenie.
 - Progres a XP sa ukladajú v prehliadači (`localStorage`). Tlačidlo RESTART ich zmaže.
+
+## Praktické úlohy (interaktívne animácie)
+Každý z 36 krokov má praktickú úlohu medzi vysvetlením a kontrolnou otázkou. Úspešná úloha dáva +50 XP. Dá sa aj preskočiť, napríklad pri ovládaní bez myši. Po dokončení kroku si úlohu môžeš zopakovať cez ľavý panel → **UKÁŽKA PROCESU**.
+
+Úlohy používajú zjednodušené fyzikálne modely, napríklad Deal–Grove pri oxidácii, h ∝ 1/√ω pri nanášaní rezistu, R = k₁λ/NA, r ∝ √m/B v separačnom magnete a R□ = 4,53·U/I. Chybné nastavenie skončí realistickou chybou s vysvetlením:
+
+| Krok | Čo hráč robí |
+|---|---|
+| Siemens, CZ ťahanie, pílenie ingotu, CMP | nastaví teplotu, rýchlosť ťahania, posuv alebo prítlak a drží proces |
+| Vstupná kontrola, ADI, RTG/SAT | hľadá častice a defekty, prepína svetlé/tmavé pole a RTG/SAT |
+| RCA čistenie | ponára kazetu do kúpeľov v správnom poradí |
+| Oxidácie | volí suchú alebo vlhkú atmosféru a HCl, zastaví pri cieľovej hrúbke |
+| Elipsometria | fituje model hrúbky na namerané spektrum |
+| Nanášanie rezistu | dávkuje rezist, nastaví otáčky a roztočí spin coater |
+| Litografie 1–4 | zarovná značky masky (overlay), nastaví dávku a exponuje |
+| Leptania | zastaví v koncovom bode (kvapka vody pri BOE, signál OES pri RIE) |
+| Asher, LPCVD, PECVD, naprašovanie | nastaví teplotu, RF výkon, tlak Ar alebo magnetrón a deponuje |
+| CD-SEM | posúva kurzory na hrany hradla |
+| Implantácia | nastaví magnet tak, aby prešli len As⁺, a dávkuje |
+| RTA, legovanie | udrží teplotu v okne počas požadovaného času |
+| Štvorbodová sonda, wafer prober | prikladá sondu alebo hrotovú kartu a vyhodnotí meranie |
+| Pílenie, die attach, wire bonding | reže drážky, osádza dobrý čip, spája pady s vývodmi a robí pull test |
+| Zapuzdrenie, finálny test | nastaví tlak lisu, triedi čipy do BIN 1/2 podľa U_th a I_off |
+
+Ovládanie úloh: myš alebo dotyk, **medzerník** pre podržanie procesu, **šípky** pri zarovnávaní masky, sondy a kurzorov.
 
 ## Herný svet
 | Hala | Zariadenia |
@@ -87,4 +112,6 @@ Nejde o výrobný recept ani náhradu priemyselnej procesnej dokumentácie.
 - `style.css` – dizajn
 - `data.js` – haly, zariadenia a 36 krokov (texty, parametre, otázky)
 - `game.js` – herná logika, kamera, kolízie, minimapa, rez waferom
+- `labs.js` – praktické úlohy a ich engine
 - `tests/check-data.js` – kontrola konzistencie dát (`node tests/check-data.js`)
+- `tests/check-labs.js` – simulácia riešenia každej úlohy a typických chýb (`node tests/check-labs.js`)

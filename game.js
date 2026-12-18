@@ -20,7 +20,8 @@
     h(y, has(r.col, r.row-1)); h(y+RH-WALL, has(r.col, r.row+1)); v(x, has(r.col-1, r.row)); v(x+RW-WALL, has(r.col+1, r.row));
   });
 
-  let W = 800, H = 560, keys = {}, near = null, toastTimer, t = 0;
+  let W = 800, H = 560, keys = {}, near = null, toastTimer, t = 0, labStop = null;
+  const labWon = new Set();
   const player = {x:RW/2, y:RH/2, speed:3.2};
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(SAVE)) || {}; } catch {}
   let progress = Math.min(saved.progress || 0, N), xp = saved.xp || 0;
@@ -226,7 +227,9 @@
   function stepBody(s) {
     return `<p>${esc(s.p)}</p><h3>Kľúčové parametre</h3><ul>${s.par.map(p => `<li>${esc(p)}</li>`).join('')}</ul><h3>Typické chyby a kontrola</h3><p>${esc(s.def)}</p><div class="callout"><b>Prečo je to dôležité?</b><br>${esc(s.why)}</div>`;
   }
-  function openModal(kicker, title, html, actions) {
+  function openModal(kicker, title, html, actions, wide) {
+    if (labStop) { labStop(); labStop = null; }
+    document.querySelector('.modal-card').classList.toggle('wide', !!wide);
     $('modalKicker').textContent = kicker; $('modalTitle').textContent = title; $('modalContent').innerHTML = html; $('modalActions').innerHTML = '';
     actions.forEach(([label, fn, cls = 'primary-btn']) => { const b = document.createElement('button'); b.className = cls; b.textContent = label; b.onclick = fn; $('modalActions').appendChild(b); });
     $('modal').classList.add('open'); $('modal').setAttribute('aria-hidden', 'false'); $('modalActions').querySelector('button')?.focus();
@@ -234,7 +237,18 @@
   function openStep(i, review) {
     const s = steps[i], m = machineById[s.m];
     openModal(`${s.ph} · KROK ${i+1}/${N} · ${m.code}${s.insp ? ' · INŠPEKCIA' : ''}`, s.t, `<p class="en">${s.en}</p>` + stepBody(s),
-      review ? [['ZAVRIEŤ', closeModal]] : [['SPUSTIŤ KONTROLNÚ OTÁZKU →', () => showQuiz(i)], ['Neskôr', closeModal, 'secondary-btn']]);
+      review ? [['UKÁŽKA PROCESU ▶', () => showLab(i, true)], ['ZAVRIEŤ', closeModal, 'secondary-btn']] : [['PRAKTICKÁ ÚLOHA ▶', () => showLab(i)], ['Neskôr', closeModal, 'secondary-btn']]);
+  }
+  function showLab(i, review) {
+    const s = steps[i];
+    openModal(`PRAKTICKÁ ÚLOHA · ${machineById[s.m].code}`, s.t, '<div id="labHost"></div>',
+      [['← Vysvetlenie', () => openStep(i, review), 'secondary-btn'], ...(review ? [] : [['Preskočiť úlohu →', () => showQuiz(i), 'secondary-btn']])], true);
+    labStop = window.runLab(s.id, $('labHost'), () => {
+      if (review) return;
+      labWon.add(i);
+      const b = document.createElement('button'); b.className = 'primary-btn'; b.textContent = 'POKRAČOVAŤ NA OTÁZKU (+50 XP) →'; b.onclick = () => showQuiz(i);
+      $('modalActions').prepend(b); b.focus();
+    });
   }
   function showQuiz(i) {
     const s = steps[i], order = s.a.map((_, n) => n).sort(() => Math.random() - .5);
@@ -251,12 +265,13 @@
     });
   }
   function completeStep(i) {
-    if (i === progress) { progress++; xp += steps[i].insp ? 120 : 100; save(); updateUI(); }
+    const gain = (steps[i].insp ? 120 : 100) + (labWon.has(i) ? 50 : 0);
+    if (i === progress) { progress++; xp += gain; save(); updateUI(); }
     closeModal();
     if (progress === N) openModal('MISSION COMPLETE', 'Tvoj prvý tranzistor je hotový!', `<p>Prešiel si celou linkou – od kremenného piesku cez ${N} technologických a inšpekčných krokov až po zapuzdrený a otestovaný NMOS tranzistor.</p><div class="callout"><b>Pozor na mierku:</b><br>Reálny čip má stovky až tisíce krokov, desiatky masiek a 5–15+ kovových vrstiev. Toto je zjednodušený vzdelávací model.</div>`, [['SPÄŤ DO FABRIKY', closeModal]]);
-    else showToast('PROCES DOKONČENÝ · +' + (steps[i].insp ? 120 : 100) + ' XP');
+    else showToast('PROCES DOKONČENÝ · +' + gain + ' XP');
   }
-  function closeModal() { $('modal').classList.remove('open'); $('modal').setAttribute('aria-hidden', 'true'); }
+  function closeModal() { if (labStop) { labStop(); labStop = null; } $('modal').classList.remove('open'); $('modal').setAttribute('aria-hidden', 'true'); }
   function showToast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); }
   function interact() {
     if ($('modal').classList.contains('open')) return;
@@ -277,7 +292,7 @@
   $('closeModal').onclick = closeModal; $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
   $('resetBtn').onclick = () => { if (!confirm('Reštartovať misiu a zmazať progres?')) return; progress = 0; xp = 0; player.x = RW/2; player.y = RH/2; save(); updateUI(); showToast('Misia bola reštartovaná.'); };
   $('encyclopediaBtn').onclick = () => openModal('TECHNOLOGY GUIDE', 'Technologická trasa', `<p>Prehľad všetkých ${N} krokov. Odomknuté kroky si môžeš znova otvoriť v ľavom paneli.</p><ol class="guide-list">${steps.map((s, i) => `<li class="${i < progress ? 'done' : ''}"><b>${s.t}</b> <small>${s.ph} · ${machineById[s.m].label}${s.insp ? ' · inšpekcia' : ''}</small></li>`).join('')}</ol>`, [['ZAVRIEŤ', closeModal]]);
-  $('helpBtn').onclick = () => openModal('GAME CONTROLS', 'Ako hrať', '<p><b>W A S D</b> alebo šípky – pohyb.<br><b>E</b> – interakcia so zariadením.<br><b>ESC</b> – zatvorenie okna.<br>Na mobile použi smerový ovládač a tlačidlo INTERACT.</p><div class="callout">Sleduj oranžovú šípku a minimapu – ukazujú zariadenie pre ďalší krok. Prečítaj si vysvetlenie, odpovedz na otázku a sleduj, ako sa mení rez waferom vpravo. Progres sa ukladá v prehliadači.</div>', [['ROZUMIEM', closeModal]]);
+  $('helpBtn').onclick = () => openModal('GAME CONTROLS', 'Ako hrať', '<p><b>W A S D</b> alebo šípky – pohyb.<br><b>E</b> – interakcia so zariadením.<br><b>ESC</b> – zatvorenie okna.<br>Na mobile použi smerový ovládač a tlačidlo INTERACT.</p><div class="callout">Sleduj oranžovú šípku a minimapu – ukazujú zariadenie pre ďalší krok. Prečítaj si vysvetlenie, vyskúšaj si proces v praktickej úlohe (+50 XP), odpovedz na otázku a sleduj, ako sa mení rez waferom vpravo. Progres sa ukladá v prehliadači.</div>', [['ROZUMIEM', closeModal]]);
   $('mobileInteract').onclick = interact;
   document.querySelectorAll('[data-dir]').forEach(btn => { const k = {up:'w', down:'s', left:'a', right:'d'}[btn.dataset.dir]; btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; }); ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, () => keys[k] = false)); });
   window.addEventListener('resize', resize);
